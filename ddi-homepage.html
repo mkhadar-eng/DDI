@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Dhireynta Dhulka Initiative</title>
+    <link rel="icon" type="image/png" href="assets/DDI logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #161a18;
+        --band: #1f2823;
+        --band2: #212724;
+        --fg: #fafafa;
+        --mut: #b4bab6;
+        --line: #2b312e;
+        --card: #1a1e1c;
+        --g: #3dba7e;
+        --gd: #16a34a;
+        --btn: #fff;
+        --btnfg: #111;
+        --hdr: #161a18;
+        box-sizing: border-box;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+        }
+      }
+      :root[data-theme="light"] {
+        --bg: #fff;
+        --band: #e8f2ec;
+        --band2: #f1f5f3;
+        --fg: #141816;
+        --mut: #515a55;
+        --line: #dfe5e1;
+        --card: #f7f9f8;
+        --btn: #141816;
+        --btnfg: #fff;
+        --hdr: #fff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        border: 0;
+      }
+      .wrap {
+        max-width: 1264px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      h2 {
+        font-size: 24px;
+        font-weight: 600;
+        text-align: center;
+        letter-spacing: -0.02em;
+      }
+      .sub {
+        color: var(--mut);
+        text-align: center;
+        font-size: 16px;
+        max-width: 800px;
+        margin: 14px auto 0;
+      }
+      /* header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: 64px;
+        background: var(--hdr);
+        border-bottom: 1px solid var(--line);
+        padding-top: env(safe-area-inset-top, 0px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-left: 12px;
+        padding-right: 16px;
+        height: calc(64px + env(safe-area-inset-top, 0px));
+      }
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        min-width: 0;
+      }
+      .brand-group .logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-size: 11px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.3;
+        text-align: center;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      nav {
+        position: static;
+        left: 50%;
+        transform: none;
+        display: flex;
+        gap: 18px;
+        font-size: 13px;
+        font-weight: 600;
+      }git
+      nav > div {
+        position: relative;
+      }
+      nav a,
+      nav button {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 20px 0;
+        color: var(--fg);
+        opacity: 0.85;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      nav a:hover,
+      nav button:hover {
+        opacity: 1;
+      }
+      .dd {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: -12px;
+        min-width: 190px;
+        background: var(--hdr);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px;
+      }
+      .dd a {
+        display: block;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .dd a:hover {
+        background: var(--band);
+      }
+      nav > div.open .dd {
+        display: block;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-left: 15px;
+      }
+      .donate {
+        background: var(--g);
+        color: #06220f;
+        border-radius: 4px;
+        padding: 9px 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+      }
+      .tg {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .tg button {
+        padding: 7px 8px;
+        display: flex;
+      }
+      .outl {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 9px 14px;
+        color: var(--fg);
+      }
+      .burger {
+        display: none;
+      }
+      svg.i {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      /* hero */
+      .ph {
+        position: relative;
+        background: linear-gradient(0deg, #3a4a32, #4d6340);
+        overflow: hidden;
+      }
+      .ph::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        font-size: 11px;
+        color: #ffffffaa;
+        background: #0006;
+        padding: 2px 6px;
+        border-radius: 3px;
+        z-index: 3;
+      }
+      .hero {
+        height: calc(100vh - 64px);
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 36px;
+      }
+      .hero > .ov,
+      .ov {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.58);
+      }
+      .hero h1 {
+        position: relative;
+        font-size: 48px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        z-index: 2;
+      }
+      .hero p {
+        position: relative;
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 8px;
+        z-index: 2;
+        color: #fff;
+      }
+      .arr {
+        position: absolute;
+        bottom: 24px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #000a;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+      }
+      .hero {
+        color: #fff;
+      }
+      /* sections */
+      .mission {
+        background: var(--band);
+        padding: 20px 0 40px;
+        text-align: center;
+      }
+      .work {
+        padding: 42px 0 48px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .pc {
+        position: relative;
+        height: 700px;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+      .pc.short {
+        height: 640px;
+      }
+      .pc .t {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        color: #fff;
+        width: 100%;
+      }
+      .pc h3 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .pc p {
+        font-size: 16px;
+        margin-top: 4px;
+      }
+      .pc .ov {
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.8),
+          rgba(0, 0, 0, 0.05) 55%
+        );
+      }
+      .wbtn {
+        display: inline-block;
+        background: #fff;
+        color: #111;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 14px;
+      }
+      .banner {
+        height: 360px;
+      }
+      .impact {
+        background: #1f2522;
+        padding: 46px 0 36px;
+        text-align: center;
+      }
+      :root[data-theme="light"] .impact {
+        background: var(--band2);
+      }
+      .impact h3 {
+        font-size: 24px;
+        font-style: italic;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .impact .l {
+        color: var(--mut);
+        max-width: 780px;
+        margin: 12px auto 0;
+      }
+      .impact .l b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .impact q {
+        display: block;
+        font-style: italic;
+        color: var(--mut);
+        max-width: 560px;
+        margin: 34px auto 0;
+        quotes: none;
+      }
+      .stats {
+        max-width: 974px;
+        margin: 50px auto 0;
+        border-top: 1px solid var(--line);
+        padding-top: 42px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stats div {
+        border-right: 1px solid var(--line);
+        padding: 0 10px;
+      }
+      .stats div:last-child {
+        border: 0;
+      }
+      .stats b {
+        display: block;
+        font-size: 48px;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+      .stats span {
+        display: block;
+        margin-top: 14px;
+        font-weight: 600;
+        color: var(--mut);
+      }
+      .projects {
+        padding: 42px 0 36px;
+      }
+      .scroller {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 30px;
+        padding: 0;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card .ph {
+        height: 248px;
+      }
+      .card .b {
+        padding: 32px 8px 20px 8px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .card p {
+        color: var(--mut);
+        margin-top: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card .wbtn {
+        border-radius: 2px;
+        align-self: flex-start;
+        margin-top: auto;
+        background: var(--btn);
+        color: var(--btnfg);
+      }
+      .card .b > div {
+        flex: 1;
+      }
+      .pb {
+        text-align: center;
+        margin-top: 34px;
+      }
+      .vall {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 9px 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .join {
+        position: relative;
+        padding: 92px 0 40px;
+        text-align: center;
+        color: #fff;
+        background: #1d241c;
+      }
+      .join .ov {
+        background: rgba(0, 0, 0, 0.6);
+      }
+      .join .in {
+        position: relative;
+        z-index: 2;
+      }
+      .join h2 {
+        font-size: 24px;
+      }
+      .join .sub {
+        color: #fff;
+        max-width: 620px;
+      }
+      .pill {
+        display: inline-flex;
+        gap: 12px;
+        align-items: center;
+        border: 1px solid #fff4;
+        border-radius: 999px;
+        padding: 14px 20px;
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 24px;
+        background: #0003;
+      }
+      .ways {
+        max-width: 680px;
+        margin: 22px auto 0;
+        text-align: left;
+      }
+      .ways div {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .ways .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        background: #1c2a20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--g);
+        flex: none;
+      }
+      .ways h4 {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .ways p {
+        font-size: 16px;
+      }
+      .jb {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 28px;
+      }
+      .jb .donate {
+        border-radius: 2px;
+        padding: 10px 12px;
+      }
+      .jb .outl {
+        border-radius: 2px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        background: #0004;
+        color: #fff;
+        font-size: 13px;
+        border-color: #fff3;
+      }
+      .partners {
+        max-width: 784px;
+        margin: 36px auto 0;
+        border-top: 1px solid #fff2;
+        padding-top: 30px;
+      }
+      .marq {
+        overflow: hidden;
+        margin-top: 34px;
+        position: relative;
+        z-index: 2;
+      }
+      .track {
+        display: flex;
+        gap: 112px;
+        align-items: center;
+        width: max-content;
+        animation: m 40s linear infinite;
+      }
+      @keyframes m {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .lg {
+        height: 56px;
+        min-width: 56px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        color: #111;
+        background: #fff;
+      }
+      .news {
+        background: var(--band);
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .news .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: flex-start;
+        max-width: 1168px;
+      }
+      .news h3 {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .news .tx {
+        display: flex;
+        gap: 12px;
+      }
+      .news p {
+        color: var(--mut);
+        max-width: 310px;
+        font-size: 16px;
+      }
+      .news .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #16301f;
+        color: var(--g);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .news form {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .news input {
+        width: 368px;
+        height: 44px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--fg);
+        padding: 0 12px;
+        border-radius: 4px;
+        font: inherit;
+        font-size: 14px;
+      }
+      .news .donate {
+        height: 42px;
+        border-radius: 2px;
+        padding: 0 20px;
+      }
+      .news small {
+        display: block;
+        font-size: 12px;
+        color: var(--mut);
+        width: 100%;
+      }
+      .news small a {
+        text-decoration: underline;
+      }
+      #msg {
+        color: var(--g);
+      }
+      .testi {
+        padding: 42px 0 60px;
+        background: var(--band2);
+      }
+      :root:not([data-theme="light"]) .testi {
+        background: #1f2522;
+      }
+      .tw {
+        display: flex;
+        gap: 36px;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 64px;
+        padding: 0 16px;
+      }
+      .avs {
+        position: relative;
+        width: 364px;
+        height: 310px;
+        flex: none;
+      }
+      .av {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+      .av.a {
+        width: 210px;
+        height: 210px;
+        left: 0;
+        top: 0;
+        background: #8a3a3a;
+      }
+      .av.b {
+        width: 200px;
+        height: 200px;
+        left: 164px;
+        top: 0;
+        background: #c9794a;
+      }
+      .av.c {
+        width: 278px;
+        height: 278px;
+        left: 42px;
+        top: 28px;
+        background: #5c6e48;
+        border: 0;
+        box-shadow: 0 10px 30px #0006;
+      }
+      .tt {
+        width: 340px;
+      }
+      .tt h3 {
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .tt em {
+        display: block;
+        color: var(--mut);
+        font-size: 13px;
+        font-weight: 500;
+        margin-top: 6px;
+      }
+      .tt p {
+        margin-top: 28px;
+        font-size: 13.5px;
+        line-height: 22px;
+        min-height: 140px;
+      }
+      .tn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .rb {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #fff;
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dots {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-left: 14px;
+      }
+      .dots i {
+        width: 4px;
+        height: 4px;
+        border-radius: 4px;
+        background: #8a908c;
+        display: block;
+        cursor: pointer;
+      }
+      .dots i.on {
+        width: 21px;
+        background: var(--g);
+        height: 4px;
+      }
+      .latest {
+        padding: 24px 0 40px;
+      }
+      .nw {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+        margin-top: 30px;
+      }
+      .nc {
+        position: relative;
+        height: 612px;
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        color: #fff;
+      }
+      .nc .ov {
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.85),
+          rgba(0, 0, 0, 0) 50%
+        );
+      }
+      .nc h3 {
+        position: relative;
+        z-index: 2;
+        padding: 0 16px 14px;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 24px;
+        letter-spacing: -0.02em;
+      }
+      .tag {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        z-index: 4;
+        background: #1a1e1cdd;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 3px;
+      }
+      .find {
+        background: var(--band2);
+        padding: 42px 0 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      :root:not([data-theme="light"]) .find {
+        background: #212824;
+      }
+      .map {
+        height: 620px;
+        background: #e8e6e0;
+        position: relative;
+        overflow: hidden;
+        color: #444;
+      }
+      .map::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            #d6d9de 0 2px,
+            transparent 2px 120px
+          ),
+          repeating-linear-gradient(0deg, #d6d9de 0 2px, transparent 2px 90px);
+      }
+      .map .road {
+        position: absolute;
+        left: -5%;
+        right: -5%;
+        top: 20%;
+        height: 46px;
+        background: #9db4d0;
+        transform: rotate(7deg);
+      }
+      .pin {
+        position: absolute;
+        left: 49.5%;
+        top: 58%;
+        width: 22px;
+        height: 22px;
+        background: #e53935;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+      }
+      .map a {
+        position: absolute;
+        left: 0;
+        top: 0;
+        background: #fff;
+        padding: 10px 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a73e8;
+        z-index: 2;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .map .lb {
+        position: absolute;
+        left: 12px;
+        bottom: 8px;
+        font-size: 11px;
+        background: #fffc;
+        padding: 2px 6px;
+      }
+      footer {
+        padding: 0;
+        text-align: center;
+      }
+      .f1 {
+        padding: 80px 16px 40px;
+      }
+      .f1 p {
+        max-width: 470px;
+        margin: 34px auto 0;
+        color: #d8dcd9;
+        font-size: 16px;
+      }
+      :root[data-theme="light"] .f1 p {
+        color: var(--mut);
+      }
+      .soc {
+        max-width: 1566px;
+        margin: 54px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        justify-content: center;
+        position: relative;
+      }
+      .soc::before,
+      .soc::after {
+        content: "";
+        height: 1px;
+        background: var(--line);
+        flex: 1;
+      }
+      .soc a {
+        display: flex;
+      }
+      .fc {
+        max-width: 1566px;
+        margin: 44px auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: left;
+        gap: 20px;
+      }
+      .fc h4 {
+        font-size: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+      }
+      .fc a {
+        display: block;
+        font-size: 13px;
+        color: var(--fg);
+        opacity: 0.85;
+        margin-bottom: 14px;
+        line-height: 19px;
+      }
+      .fc a:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+      .ct {
+        margin-top: 46px;
+      }
+      .ct h4 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+      .ct div {
+        display: flex;
+        gap: 28px;
+        justify-content: center;
+        margin-top: 10px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+      .ct span {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .fb {
+        border-top: 1px solid var(--line);
+        margin-top: 56px;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: center;
+        font-size: 13px;
+        gap: 12px;
+      }
+      .fb .l {
+        text-align: left;
+      }
+      .fb .l div {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .fb .l b {
+        margin-right: 8px;
+      }
+      .fb select {
+        background: var(--card);
+        color: var(--fg);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 13px;
+        min-width: 190px;
+      }
+      .fb .c {
+        font-size: 16px;
+        color: var(--fg);
+      }
+      .fb .r {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .fb .r a {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      .toast {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 60;
+        background: #1b1f1d;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 12px 10px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        color: #fff;
+        font-size: 12px;
+        width: 254px;
+        padding-bottom: 12px;
+      }
+      .toast b {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .toast .donate {
+        padding: 5px 8px;
+        font-size: 12px;
+        border-radius: 3px;
+      }
+      .toast small {
+        color: #c3c8c5;
+        font-size: 11px;
+      }
+      .toast .x {
+        position: absolute;
+        right: 16px;
+        top: 8px;
+        color: #fff;
+      }
+      @media (max-width: 1100px) {
+        nav,
+        .right .hide {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .grid2,
+        .scroller,
+        .nw {
+          grid-template-columns: 1fr 1fr;
+        }
+        .news .wrap {
+          flex-direction: column;
+        }
+        .fc {
+          grid-template-columns: 1fr 1fr;
+        }
+        .tw {
+          flex-direction: column;
+          align-items: center;
+        }
+        .fb {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .fb .l,
+        .fb .r {
+          text-align: center;
+          justify-content: center;
+        }
+        .fb .l div {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 640px) {
+        .brand-name {
+          font-size: 9px;
+        }
+        header {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+        .right {
+          gap: 6px;
+          margin-left: 6px;
+        }
+        .right .tg,
+        .right .hide,
+        .right .outl {
+          display: none;
+        }
+        .grid2,
+        .scroller,
+        .nw,
+        .fc {
+          grid-template-columns: 1fr;
+        }
+        .pc,
+        .pc.short {
+          height: 420px;
+        }
+        .nc {
+          height: 480px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          row-gap: 30px;
+        }
+        .stats b {
+          font-size: 34px;
+        }
+        .news input {
+          width: 100%;
+        }
+        .hero h1 {
+          font-size: 36px;
+        }
+        .avs {
+          transform: scale(0.8);
+          margin: -30px -30px 0;
+          width: 364px;
+        }
+        .tt {
+          width: 100%;
+        }
+        .track {
+          gap: 50px;
+        }
+        .right .outl {
+          display: none;
+        }
+      }
+      #mnav {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--hdr);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 16px 16px;
+        z-index: 49;
+      }
+      #mnav.open {
+        display: block;
+      }
+      #mnav a {
+        display: block;
+        padding: 10px 0;
+        font-weight: 600;
+        border-bottom: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="heart" viewBox="0 0 24 24">
+          <path
+            d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"
+          />
+        </symbol>
+        <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="left" viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6" />
+        </symbol>
+        <symbol id="right" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="arrr" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </symbol>
+        <symbol id="arrl" viewBox="0 0 24 24">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"
+          />
+        </symbol>
+        <symbol id="acc" viewBox="0 0 24 24">
+          <circle cx="16" cy="4" r="1" />
+          <path d="m18 19 1-7-6 1M5 8l5 5 4 1M4.2 14.5a5 5 0 0 0 7 7" />
+        </symbol>
+        <symbol id="mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </symbol>
+        <symbol id="users" viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="4" />
+          <path
+            d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"
+          />
+        </symbol>
+        <symbol id="hand" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+        </symbol>
+        <symbol id="tree" viewBox="0 0 24 24">
+          <path d="M12 22v-6M7 16h10l-3-5h2l-4-7-4 7h2z" />
+        </symbol>
+        <symbol id="phone" viewBox="0 0 24 24">
+          <path
+            d="M22 17v3a2 2 0 0 1-2.2 2A19 19 0 0 1 2 4.2 2 2 0 0 1 4 2h3l2 5-2.5 1.5a14 14 0 0 0 7 7L15 13l5 2Z"
+          />
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="card" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <path d="M2 10h20" />
+        </symbol>
+        <symbol id="ext" viewBox="0 0 24 24">
+          <path
+            d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+          />
+        </symbol>
+        <symbol id="x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header>
+      <div class="brand-group">
+        <img src="assets/DDI logo.png" alt="DDI logo" class="logo" />
+        <div class="brand-name">DHIREYNTA DHULKA<br />INITIATIVE</div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="right">
+        <a class="donate" href="#join"
+          ><svg class="i"><use href="#heart" /></svg>Donate</a
+        >
+        <div class="tg">
+          <button aria-label="Toggle theme" id="theme">
+            <svg class="i"><use href="#moon" /></svg>
+          </button>
+        </div>
+        <button class="burger" id="burger" aria-label="Menu">
+          <svg class="i" style="width: 22px; height: 22px">
+            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div id="mnav"></div>
+
+    <main id="top">
+      <section
+        class="hero"
+        style="background: url(assets/hero-planet1.jpg) center/cover no-repeat"
+        id="hero"
+      >
+        <div class="ov"></div>
+        <button class="arr" style="left: 12px" id="hp" aria-label="Previous">
+          <svg class="i"><use href="#left" /></svg>
+        </button>
+        <button class="arr" style="left: 56px" id="hn" aria-label="Next">
+          <svg class="i"><use href="#right" /></svg>
+        </button>
+        <h1 id="ht">Planet</h1>
+        <p id="hs">Conserve, Restore, Protect Ecosystems</p>
+      </section>
+
+      <section class="mission" id="about">
+        <div class="wrap">
+          <h2>Our Mission</h2>
+          <p class="sub">
+            To combat desertification and drought in Somalia<br>
+             by planting indigenous trees, constructing <br>
+             semi-circular bunds,restoring degraded landscapes<br> 
+             and empowering communities to protect their natural environment.
+          </p>
+        </div>
+      </section>
+
+      <section class="work" id="programs">
+        <div class="wrap">
+          <h2>Our Work</h2>
+          <p class="sub">
+            Implementing nature-based solutions that restore ecosystems, address
+            climate change, strengthen community livelihood resilience and
+            mobilize localized green investment to accelerate low-carbon
+            innovation and sustainable development pathways across Africa.
+          </p>
+          <div class="grid2" id="pg"></div>
+        </div>
+      </section>
+
+      <section
+        class="ph banner"
+        data-label="Missing asset: collaboration photo"
+        style="background: linear-gradient(0deg, #5c4a3a, #6b7f4a)"
+      ></section>
+
+      <section class="impact">
+        <div class="wrap">
+          <h3>With collaborations, Impact happens</h3>
+          <p class="l">
+            Our projects are designed to achieve a
+            <b>Triple-Bottom-line impact of People, Planet, and Prosperity,</b>
+            the essence of sustainable development.
+          </p>
+          <q
+            >“We believe that, only by creating a generation of environmentally
+            conscious individuals, will we cultivate the ambassadors needed to
+            champion sustainability across society.”</q
+          >
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+
+      <section class="projects" id="projects">
+        <div class="wrap" style="max-width: none; padding: 0">
+          <h2>Our Projects</h2>
+          <p class="sub">
+            Explore the environmental and community projects we deliver to drive
+            sustainable impact.
+          </p>
+          <div class="scroller" id="pj"></div>
+          <div class="pb">
+            <a class="vall" href="#projects"
+              >View All Projects <svg class="i"><use href="#arrr" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="ph join"
+        id="join"
+        data-label="Missing asset: hands holding soil"
+        style="background: #1d241c"
+      >
+        <div class="ov"></div>
+        <div class="in">
+          <h2>Join the Green Generation Movement</h2>
+          <p class="sub">
+            Be part of a GreenGen Community dedicated to restoring our planet.
+            Together, we are the Green Generation, creating lasting
+            environmental change across communities and landscapes.
+          </p>
+          <div class="pill">
+            <svg class="i" style="width: 18px; height: 18px">
+              <use href="#tree" /></svg
+            >6.84M Trees Planted
+          </div>
+          <div class="ways">
+            <div>
+              <span class="ic"
+                ><svg class="i"><use href="#heart" /></svg></span
+              ><span
+                ><h4>Support Our Mission</h4>
+                <p>
+                  Your donations directly fund tree planting and community
+                  programs
+                </p></span
+              >
+            </div>
+            <div>
+              <span class="ic"
+                ><svg class="i"><use href="#users" /></svg></span
+              ><span
+                ><h4>Volunteer With Us</h4>
+                <p>
+                  Join our activities, gain experience, make a difference to
+                  people and planet
+                </p></span
+              >
+            </div>
+            <div>
+              <span class="ic"
+                ><svg class="i"><use href="#hand" /></svg></span
+              ><span
+                ><h4>Partner With Us</h4>
+                <p>
+                  Collaborate with us to amplify your ESG and CSR environmental
+                  initiatives and targets
+                </p></span
+              >
+            </div>
+          </div>
+          <div class="jb">
+            <a class="donate" href="#footer"
+              ><svg class="i"><use href="#heart" /></svg>Donate now</a
+            ><a class="outl" href="#newsletter"
+              >Get Involved <svg class="i"><use href="#arrr" /></svg
+            ></a>
+          </div>
+          <div class="partners">
+            <h2>Our Partners</h2>
+            <p
+              class="sub"
+              style="font-style: italic; margin-top: 14px; font-size: 16px"
+            >
+              With Collaborations, Impact Happens…
+            </p>
+          </div>
+          <div class="marq"><div class="track" id="trk"></div></div>
+        </div>
+      </section>
+
+      <section class="news" id="newsletter">
+        <div class="wrap">
+          <div class="tx">
+            <span class="ic"
+              ><svg class="i"><use href="#mail" /></svg
+            ></span>
+            <div>
+              <h3>Join the GreenGen Tribe</h3>
+              <p>Field stories, events and ways to help, in your inbox.</p>
+            </div>
+          </div>
+          <form id="nf" novalidate>
+            <input
+              id="em"
+              type="email"
+              placeholder="Enter your email address"
+              aria-label="Email address"
+            />
+            <button class="donate" type="submit">
+              Join the list<svg class="i"><use href="#arrr" /></svg>
+            </button>
+            <small id="sm"
+              >Unsubscribe anytime. <a href="#footer">Privacy policy</a></small
+            >
+          </form>
+        </div>
+      </section>
+
+      <section class="testi">
+        <div class="wrap">
+          <h2>Testimonials</h2>
+          <div class="tw">
+            <div class="avs">
+              <div class="av a ph" data-label=""></div>
+              <div class="av b ph"></div>
+              <div
+                class="av c ph"
+                data-label="Missing asset: portrait"
+                style="background: #6a6f5a"
+              ></div>
+            </div>
+            <div class="tt">
+              <h3 id="tn">David Nicholson</h3>
+              <em id="tr">Chief Climate Officer • Mercy Corps</em>
+              <p id="tx"></p>
+              <div class="tn">
+                <button class="rb" id="tp" aria-label="Previous">
+                  <svg class="i"><use href="#arrl" /></svg></button
+                ><button class="rb" id="tnx" aria-label="Next">
+                  <svg class="i"><use href="#arrr" /></svg>
+                </button>
+                <div class="dots" id="dots"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="latest" id="blog">
+        <div class="wrap" style="max-width: none; padding: 0">
+          <h2>Latest news</h2>
+          <p class="sub">
+            Stories, updates and media insights about our work across
+            communities and the world
+          </p>
+          <div class="nw" id="nw"></div>
+        </div>
+      </section>
+
+      <section class="find" id="contact">
+        <div class="wrap">
+          <h2>Find Us</h2>
+          <p class="sub">
+            Visit our headquarters in Westlands, Nairobi. We’re always happy to
+            meet with partners, volunteers, and community members.
+          </p>
+        </div>
+      </section>
+      <div class="map" aria-label="Map placeholder">
+        <div class="road"></div>
+        <div class="pin"></div>
+        <a
+          href="https://www.google.com/maps/search/Westlands+Nairobi"
+          target="_blank"
+          rel="noopener"
+          >Open in Maps <svg class="i"><use href="#ext" /></svg></a
+        ><span class="lb"
+          >Missing asset: Google Maps embed (Westlands, Nairobi)</span
+        >
+      </div>
+    </main>
+
+    <footer id="footer">
+      <div class="f1">
+        <a class="logo" href="#top" style="font-size: 28px"
+          >GGI<small style="font-size: 7px">Green<br />Generation</small></a
+        >
+        <p>
+          Fostering environmental sustainability through community-driven
+          conservation, climate action, and green innovation across Africa.
+        </p>
+        <div class="soc" id="soc"></div>
+        <div class="fc" id="fc"></div>
+        <div class="ct">
+          <h4>Contact</h4>
+          <div>
+            <span
+              ><svg class="i"><use href="#mail" /></svg
+              >info@greengenerationinitiative.org</span
+            ><span
+              ><svg class="i"><use href="#phone" /></svg>0142190048</span
+            ><span
+              ><svg class="i"><use href="#pin" /></svg>Nairobi, Kenya</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="fb">
+        <div class="l">
+          <span
+            ><svg class="i" style="vertical-align: -2px">
+              <use href="#card" />
+            </svg>
+            We accept <b style="margin-left: 8px">Visa</b><b>Mastercard</b
+            ><b>M-Pesa</b></span
+          >
+          <div>
+            Currency
+            <select id="cur">
+              <option>Kenyan Shilling (KES)</option>
+              <option>US Dollar (USD)</option>
+              <option>Euro (EUR)</option>
+            </select>
+          </div>
+        </div>
+        <div class="c">
+          © 2026 Green Generation Initiative. All rights reserved.
+        </div>
+        <div class="r">
+          <a href="#">Privacy Policy</a
+          ><a href="#">General Terms &amp; Conditions</a
+          ><a href="#">Event Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast">
+      <div><b>Elizabeth W. donated $10</b><small>🇰🇪 Nairobi, Kenya</small></div>
+      <a class="donate" href="#join"
+        ><svg class="i"><use href="#heart" /></svg>Donate</a
+      ><button class="x" id="tx2" aria-label="Close">
+        <svg class="i" style="width: 12px; height: 12px"><use href="#x" /></svg>
+      </button>
+    </div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const ic = (n) => `<svg class="i"><use href="#${n}"/></svg>`;
+      /* nav */
+      const NAV = [
+        ["About", ["Our Approach", "Where It All Began", "About Us"]],
+        [
+          "Programs",
+          [
+            "Conservation and Restoration",
+            "Community Resilience",
+            "Youth Acceleration & Action",
+            "Sustainability",
+          ],
+        ],
+        [
+          "Projects",
+          [
+            "Forest & Mangroves Restoration",
+            "Half-Moon Bunds Initiative",
+            "ANGLE",
+          ],
+        ],
+        ["Events", ["Upcoming Events", "Conservation Is Fun"]],
+        ["Blog", ["Latest News"]],
+        ["Shop"],
+        ["Contact Us"],
+      ];
+      const href = {
+        About: "#about",
+        Programs: "#programs",
+        Projects: "#projects",
+        Events: "#blog",
+        Blog: "#blog",
+        Shop: "#footer",
+        "Contact Us": "#contact",
+      };
+      $("#nav").innerHTML = NAV.map(([n, d]) =>
+        (d && n !== "About") || (d && false)
+          ? `<div><button data-dd>${n} ${ic("chev")}</button><div class="dd">${d.map((x) => `<a href="${href[n]}">${x}</a>`).join("")}</div></div>`
+          : d
+            ? `<div><a href="${href[n]}" style="cursor:pointer">${n}</a></div>`
+            : `<div><a href="${href[n]}">${n}</a></div>`,
+      ).join("");
+      document.querySelectorAll("#nav>div").forEach((d) => {
+        const b = d.querySelector("[data-dd]");
+        if (b)
+          b.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const o = d.classList.contains("open");
+            document
+              .querySelectorAll("#nav>div")
+              .forEach((x) => x.classList.remove("open"));
+            if (!o) d.classList.add("open");
+          });
+      });
+      document.addEventListener("click", () =>
+        document
+          .querySelectorAll("#nav>div")
+          .forEach((x) => x.classList.remove("open")),
+      );
+      $("#mnav").innerHTML = NAV.map(([n]) => `<a href="${href[n]}">${n}</a>`).join("");
+      $("#burger").onclick = () => $("#mnav").classList.toggle("open");
+      $("#mnav").addEventListener("click", (e) => {
+        if (e.target.tagName === "A") $("#mnav").classList.remove("open");
+      });
+      document
+        .querySelectorAll("[data-demo]")
+        .forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+      /* theme */
+      let dark = true;
+      $("#theme").onclick = () => {
+        dark = !dark;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        $("#theme").innerHTML = ic(dark ? "moon" : "sun");
+      };
+
+      /* programs */
+      const P = [
+        [
+          "Conservation and Restoration",
+          "Thriving Ecosystems, Landscapes & Oceans",
+          "#4a3a2c",
+        ],
+        [
+          "Community Resilience",
+          "Environmental Consciousness, Climate & Livelihood Resilient",
+          "#5a4636",
+        ],
+        [
+          "Youth Acceleration & Action",
+          "Nurturing Innovation, Leadership & Movements",
+          "#4a5a3c",
+        ],
+        ["Sustainability", "Going Green, Creating Impact", "#4a5a2c"],
+      ];
+      $("#pg").innerHTML = P.map(
+        (p, i) =>
+          `<div class="pc ph ${i < 2 ? "" : "short"}" data-label="Missing asset: ${p[0]}" style="background:linear-gradient(0deg,${p[2]},#7d8a56)"><div class="ov"></div><div class="t"><h3>${p[0]}</h3><p>${p[1]}</p>${i < 2 ? `<a class="wbtn" href="#programs">View program</a>` : ""}</div></div>`,
+      ).join("");
+      document
+        .querySelectorAll("#pg .pc.short")
+        .forEach((c) =>
+          c
+            .querySelector(".t")
+            .insertAdjacentHTML(
+              "beforeend",
+              `<a class="wbtn" href="#programs">View program</a>`,
+            ),
+        );
+      /* stats */
+      $("#stats").innerHTML = [
+        ["6,840,000", "Trees Grown"],
+        ["362,500", "People Impacted"],
+        ["753", "Schools Engaged"],
+        ["200", "Youth Leaders Empowered"],
+      ]
+        .map((s) => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`)
+        .join("");
+      /* projects */
+      const PJ = [
+        [
+          "Forest & Mangroves Restoration",
+          "Restoring degraded forests and mangroves back to thriving ecosystems and habitats through Community-led conservation.",
+          "#3d6b2e",
+        ],
+        [
+          "Permaculture School Feeding and Learning Gardens",
+          "Climate-smart schools food production approaches coupled with equipping learners with practical skills in agriculture.",
+          "#6f8a7a",
+        ],
+        [
+          "Half-Moon Bunds Initiative",
+          "A community-led and action-oriented landscape restoration approach that rehabilitates degraded land, restoring ecosystems.",
+          "#b5593a",
+        ],
+        [
+          "Africa Next Green Leaders Accelerator (ANGLE)",
+          "Building Africa’s next green leaders, innovators and enterprises that will develop solutions, scale ventures, and more.",
+          "#2f5a36",
+        ],
+      ];
+      $("#pj").innerHTML = PJ.map(
+        (p) =>
+          `<div class="card"><div class="ph" data-label="Missing asset" style="background:linear-gradient(0deg,#1a1e1c,${p[2]})"></div><div class="b"><div><h3>${p[0]}</h3><p>${p[1]}</p></div><a class="wbtn" href="#projects">Learn More</a></div></div>`,
+      ).join("");
+      /* partners */
+      const L = [
+        "KCDF",
+        "Finlays",
+        "DTB",
+        "TIME100",
+        "ELEVEN ELEVEN",
+        "Gov. of Kenya",
+      ];
+      const lg = L.map(
+        (n) => `<div class="lg" title="Missing asset: ${n} logo">${n}</div>`,
+      ).join("");
+      $("#trk").innerHTML = lg + lg;
+      /* newsletter */
+      $("#nf").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = $("#em").value.trim(),
+          m = $("#sm");
+        if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+          m.innerHTML = "<span id='msg'>Thanks for joining the list!</span>";
+          $("#em").value = "";
+        } else {
+          m.textContent = "Please enter a valid email address.";
+        }
+      });
+      /* testimonials */
+      const T = [
+        [
+          "[Testimonial 1]",
+          "[Role]",
+          "Testimonial content not visible in the supplied screenshots.",
+        ],
+        [
+          "David Nicholson",
+          "Chief Climate Officer • Mercy Corps",
+          "During Climate Week in New York, we met up with Elizabeth Wathuti an amazing young climate activist, climate leader and founder of the Green Generation Initiative. They are planting the seeds for climate action in Kenya and beyond. We are proud to collaborate with her and GGI",
+        ],
+        [
+          "[Testimonial 3]",
+          "[Role]",
+          "Testimonial content not visible in the supplied screenshots.",
+        ],
+        [
+          "[Testimonial 4]",
+          "[Role]",
+          "Testimonial content not visible in the supplied screenshots.",
+        ],
+        [
+          "[Testimonial 5]",
+          "[Role]",
+          "Testimonial content not visible in the supplied screenshots.",
+        ],
+      ];
+      let ti = 1;
+      function rt() {
+        const t = T[ti];
+        $("#tn").textContent = t[0];
+        $("#tr").textContent = t[1];
+        $("#tx").textContent = t[2];
+        $("#dots").innerHTML = T.map(
+          (_, i) => `<i class="${i === ti ? "on" : ""}" data-i="${i}"></i>`,
+        ).join("");
+      }
+      $("#tp").onclick = () => {
+        ti = (ti + T.length - 1) % T.length;
+        rt();
+      };
+      $("#tnx").onclick = () => {
+        ti = (ti + 1) % T.length;
+        rt();
+      };
+      $("#dots").addEventListener("click", (e) => {
+        if (e.target.dataset.i) {
+          ti = +e.target.dataset.i;
+          rt();
+        }
+      });
+      rt();
+      /* news */
+      const N = [
+        ["", "Mark It with Trees: Where Conservation Meets Fun", "#7a6a50"],
+        [
+          "Green Generation Initiative",
+          "Open your hearts speech at COP26",
+          "#1f4fc0",
+        ],
+        [
+          "Nature",
+          "A Guide for Parents To Encourage Their Kids to Spend More Time Outdoors",
+          "#3f8f2a",
+        ],
+        [
+          "Green Generation Initiative",
+          "Green Generation Initiative: working towards a green future",
+          "#4a8f9a",
+        ],
+      ];
+      $("#nw").innerHTML = N.map(
+        (n) =>
+          `<a class="nc ph" href="#blog" data-label="Missing asset" style="background:${n[2]}">${n[0] ? `<span class="tag">${n[0]}</span>` : ""}<div class="ov"></div><h3>${n[1]}</h3></a>`,
+      ).join("");
+      /* footer */
+      $("#soc").innerHTML = [
+        "facebook",
+        "X",
+        "instagram",
+        "linkedin",
+        "youtube",
+        "tiktok",
+      ]
+        .map(
+          (s) =>
+            `<a href="#" data-demo aria-label="${s}"><svg class="i" style="width:16px;height:16px"><use href="#users"/></svg></a>`,
+        )
+        .join("");
+      document
+        .querySelectorAll("#soc a")
+        .forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+      const F = {
+        Explore: ["Home", "ANGLE", "Programs", "Projects", "Services"],
+        "Get Involved": ["Donate"],
+        Discover: ["Blog", "Events", "Conservation Is Fun", "Shop"],
+        About: ["About Us", "Where It All Began", "Our Approach", "Contact"],
+      };
+      const fh = {
+        Home: "#top",
+        Programs: "#programs",
+        Projects: "#projects",
+        Donate: "#join",
+        Blog: "#blog",
+        Contact: "#contact",
+        "About Us": "#about",
+      };
+      $("#fc").innerHTML = Object.entries(F)
+        .map(
+          ([h, l]) =>
+            `<div><h4>${h}</h4>${l.map((x) => `<a href="${fh[x] || "#top"}">${x}</a>`).join("")}</div>`,
+        )
+        .join("");
+      $("#tx2").onclick = () => $("#toast").remove();
+      const slides = [
+        {
+          t: "People",
+          s: "Empowering communities to thrive",
+          img: "assets/hero-people.jpg",
+        },
+        {
+          t: "Planet",
+          s: "Conserve, Restore, Protect Ecosystems",
+          img: "assets/hero-planet1.jpg",
+        },
+        {
+          t: "Prosperity",
+          s: "Building sustainable livelihoods",
+          img: "assets/hero-prosperity.jpg",
+        },
+      ];
+      let i = 0;
+      const hero = document.getElementById("hero");
+      const ht = document.getElementById("ht");
+      const hs = document.getElementById("hs");
+
+      function show(n) {
+        i = (n + slides.length) % slides.length;
+        hero.style.background = `url('${slides[i].img}') center/cover no-repeat`;
+        ht.textContent = slides[i].t;
+        hs.textContent = slides[i].s;
+      }
+
+      document.getElementById("hp").onclick = () => show(i - 1);
+      document.getElementById("hn").onclick = () => show(i + 1);
+      setInterval(() => show(i + 1), 6000); // auto-slide every 6 seconds
+      show(0);
+    </script>
+  </body>
+</html>
